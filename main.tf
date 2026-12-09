@@ -3,5 +3,12 @@ data "azurerm_cosmosdb_restorable_database_accounts" "cosmosdb_restorable_databa
 
   location = each.value.location
   name     = each.value.name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
