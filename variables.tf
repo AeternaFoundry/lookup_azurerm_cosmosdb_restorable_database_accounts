@@ -24,6 +24,13 @@ EOT
     ])
     error_message = "[from validate.CosmosAccountName: must match ^[-a-z0-9]{3,50}$]"
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.cosmosdb_restorable_database_accounts_lookup : (
+        length(trimspace(v.location)) > 0
+      )
+    ])
+    error_message = "must not be empty"
+  }
 }
 
